@@ -147,7 +147,10 @@ class FaceLandmarksDetection:
             )
 
         for module in self._modules:
+            if module.get_running_status() is False:
+                continue
             module._frame_processing(self.frame_data)    # pyright: ignore[reportPrivateUsage]
+
             if self._is_calibrating:
                 module._calibration(self.frame_data)    # pyright: ignore[reportPrivateUsage]
             else:
@@ -162,7 +165,9 @@ class FaceLandmarksDetection:
             if time_elapsed >= 3000:
                 calibration_data: dict[str, dict[str, float]] = {}
                 for module in self._modules:
-                    calibration_data[module.MODULE_NAME] = (
+                    if module.get_running_status() is False:
+                        continue
+                    calibration_data[module.get_module_name()] = (
                         module._get_calibration_data()    # pyright: ignore[reportPrivateUsage]
                     )
 
