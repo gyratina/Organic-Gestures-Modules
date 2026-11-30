@@ -28,13 +28,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ogm-vision"
-version = "0.2.0"
+version = "0.2.1"
 authors = [
   { name="Valerio Di Tommaso", email="contact.me@valerioditommaso.dev" },
 ]
 description = "API that allows the implementation of highly customizable hands and facial gestures."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -45,6 +45,12 @@ classifiers = [
 dependencies = [
     "mediapipe",
     "opencv-python"
+]
+
+[dependency-groups]
+dev = [
+    "pynput",
+    "twine"
 ]
 
 [project.urls]
