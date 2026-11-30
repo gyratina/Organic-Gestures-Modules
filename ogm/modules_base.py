@@ -21,6 +21,7 @@
 # file-name: modules_base.py
 # ========================================================================
 
+import logging
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -30,18 +31,30 @@ from ogm.actions import ActionsContext
 
 from .frame_data import FrameData
 
+log: logging.Logger = logging.getLogger(f"OGM.{__name__}")
+
 
 class Module(ABC):
-    MODULE_NAME: ClassVar[str]
-    running_status: bool = True
+    _MODULE_NAME: ClassVar[str]
+    _running_status: bool = True
 
-    @abstractmethod
+    def get_module_name(self) -> str:
+        return self._MODULE_NAME
+
+    def get_running_status(self) -> bool:
+        return self._running_status
+
     def enable_module(self) -> None:
-        self.running_status = True
+        if self._running_status is True:
+            log.info(msg=f"The {self._MODULE_NAME} module is already enabled.\n")
+        else:
+            self._running_status = True
 
-    @abstractmethod
     def disable_module(self) -> None:
-        self.running_status = False
+        if self._running_status is False:
+            log.info(msg=f"The {self._MODULE_NAME} module is already disabled.\n")
+        else:
+            self._running_status = False
 
     @abstractmethod
     def _frame_processing(self, frame_data: FrameData) -> None:
