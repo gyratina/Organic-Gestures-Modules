@@ -122,7 +122,7 @@ if __name__ == "__main__":
     print("Starting Calibration. Please look at the camera with a neutral expression...")
     app.start(mode="calibrate", camera_config=my_camera)
 
-    calib_done.wait()  # Wait for on_calibration to signal completion
+    _ = calib_done.wait()  # Wait for on_calibration to signal completion
     app.close()        # Release resources before restarting in detect mode
 
     # ---------------------------------------------------------
