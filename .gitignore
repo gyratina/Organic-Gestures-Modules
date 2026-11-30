@@ -1,16 +1,16 @@
 # Directories
-/.venv
+.venv/
 __pycache__/
-/models
+models/
+.zed/
 
 # Documenti interni e file di test
 appunti.txt
-designDoc.md
-pyrightconfig.json
 tasks.json
 main.py
 roadmap.md
 changelog.md
+states_variables_order.txt
 
 # Build e Packaging di Python
 dist/
