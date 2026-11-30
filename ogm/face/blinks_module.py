@@ -37,7 +37,7 @@ log: logging.Logger = logging.getLogger(f"OGM.{__name__}")
 
 
 class BlinksModule(Module):
-    MODULE_NAME: ClassVar[str] = "blink_mod"
+    _MODULE_NAME: ClassVar[str] = "blink_mod"
 
     _LEFT_EYE: ClassVar[dict[str, int]] = {
         "P1": 263,  # Angolo esterno
