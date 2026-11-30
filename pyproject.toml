@@ -49,8 +49,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pynput",
-    "twine"
+    "pynput"
 ]
 
 [project.urls]

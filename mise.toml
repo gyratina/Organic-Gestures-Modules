@@ -44,6 +44,6 @@ usage = '''
 arg "<version>" help="Version number to upload."
 '''
 run = [
-    "python -m build",
-    "python -m twine upload dist/ogm_vision-{{arg(name='version')}}*"
+    "uv build",
+    "uv publish dist/ogm_vision-${usage_version}*"
 ]
